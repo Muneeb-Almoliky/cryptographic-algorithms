@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Encipher — Cryptographic Algorithms</title>
+  <meta name="description" content="Interactive demo of 8 cryptographic algorithms implemented from scratch in Python." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<header>
+  <div class="hdr">
+    <div class="logo">
+      <span class="logo-glyph">&#x2295;</span>
+      Encipher
+    </div>
+    <div class="hdr-right">
+      <div class="conn-badge">
+        <span class="dot" id="conn-dot"></span>
+        <span id="conn-lbl">connecting…</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <nav aria-label="Select a cipher">
+    <div class="sh">Classical Ciphers</div>
+    <div class="tab-row">
+      <button class="tab" data-cipher="caesar">Caesar</button>
+      <button class="tab" data-cipher="playfair">Playfair</button>
+      <button class="tab" data-cipher="hill">Hill</button>
+      <button class="tab" data-cipher="vigenere">Vigenère</button>
+      <button class="tab" data-cipher="vernam_otp">Vernam / OTP</button>
+    </div>
+    <div class="sh" style="margin-top: 1rem;">Modern Ciphers</div>
+    <div class="tab-row">
+      <button class="tab" data-cipher="des">DES</button>
+      <button class="tab" data-cipher="aes">AES</button>
+      <button class="tab" data-cipher="rsa">RSA</button>
+    </div>
+  </nav>
+
+  <div class="info-bar" id="info-bar"></div>
+
+  <div class="panel">
+    <div class="params" id="params"></div>
+
+    <div class="io">
+
+      <div class="io-col">
+        <div class="io-top">
+          <span class="io-lbl">Input</span>
+          <button class="copy-btn" id="copy-in">copy</button>
+        </div>
+        <textarea id="inp" placeholder="Type or paste text here…" spellcheck="false"></textarea>
+      </div>
+
+      <div class="io-mid">
+        <button class="op-btn" id="enc-btn">[ encrypt ]</button>
+        <button class="icon-btn" id="swap-btn">swap ⇄</button>
+        <button class="icon-btn" id="clear-btn">clear ✕</button>
+        <button class="op-btn" id="dec-btn">[ decrypt ]</button>
+      </div>
+
+      <div class="io-col">
+        <div class="io-top">
+          <span class="io-lbl" id="out-lbl">Output</span>
+          <button class="copy-btn" id="copy-out">copy</button>
+        </div>
+        <textarea id="out" placeholder="Result will appear here…" spellcheck="false" readonly></textarea>
+        <div id="gen-key-box"></div>
+      </div>
+
+    </div>
+
+    <div class="status idle" id="status"></div>
+  </div>
+
+</main>
+
+<footer>
+  Encipher &nbsp;·&nbsp; Caesar · Playfair · Hill · Vigenère · Vernam/OTP · DES · AES · RSA
+  &nbsp;·&nbsp; all implemented from scratch in Python
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
